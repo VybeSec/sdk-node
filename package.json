@@ -1,0 +1,73 @@
+{
+  "name": "@vybesec/node",
+  "version": "0.1.10",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./nextjs": {
+      "types": "./dist/integrations/nextjs.d.ts",
+      "import": "./dist/integrations/nextjs.js",
+      "require": "./dist/integrations/nextjs.cjs"
+    },
+    "./express": {
+      "types": "./dist/integrations/express.d.ts",
+      "import": "./dist/integrations/express.js",
+      "require": "./dist/integrations/express.cjs"
+    },
+    "./fastify": {
+      "types": "./dist/integrations/fastify.d.ts",
+      "import": "./dist/integrations/fastify.js",
+      "require": "./dist/integrations/fastify.cjs"
+    },
+    "./hono": {
+      "types": "./dist/integrations/hono.d.ts",
+      "import": "./dist/integrations/hono.js",
+      "require": "./dist/integrations/hono.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'lint not configured yet'"
+  },
+  "dependencies": {
+    "@vybesec/types": "0.1.10",
+    "fastify-plugin": "^4.5.0"
+  },
+  "peerDependencies": {
+    "express": ">=4",
+    "fastify": ">=4",
+    "hono": ">=4"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.11.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.7.3"
+  },
+  "description": "VybeSec Node.js SDK for backend error monitoring.",
+  "keywords": [
+    "vybesec",
+    "node",
+    "error-monitoring",
+    "server",
+    "observability",
+    "sdk"
+  ]
+}
